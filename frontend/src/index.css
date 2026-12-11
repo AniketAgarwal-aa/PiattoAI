@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF6F0;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3ECE1;
+  --border-soft: #E5DAC8;
+  --text-primary: #1C1917;
+  --text-secondary: #575049;
+  --accent-terracotta: #C85A32;
+  --accent-olive: #4A5D3F;
+  --accent-saffron: #D99B26;
+  --accent-sage: #7A916E;
+}
+
+.dark {
+  --bg-canvas: #13110F;
+  --bg-surface: #1C1916;
+  --bg-subtle: #26221E;
+  --border-soft: #38322B;
+  --text-primary: #F7F2EA;
+  --text-secondary: #B5AAA0;
+  --accent-terracotta: #E0734B;
+  --accent-olive: #88A377;
+  --accent-saffron: #EBB344;
+  --accent-sage: #9AB38C;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Fraunces', Georgia, serif;
+}
+
+.font-mono-sci {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.piatto-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+}
+
+.piatto-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+}
+
+input[type="range"] {
+  accent-color: var(--accent-terracotta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

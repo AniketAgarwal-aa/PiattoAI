@@ -1,0 +1,29 @@
+{
+  "ledger_version": "1.0.0",
+  "runs": [
+    {
+      "run_id": "exp_001_local_m2_suite",
+      "timestamp": "2026-12-11T19:08:03.309704+00:00",
+      "status": "completed",
+      "seed": 42,
+      "hardware": {
+        "platform": "macOS-26.4.1-arm64-arm-64bit",
+        "processor": "arm64",
+        "python": "3.12.15",
+        "peak_training_ram_mb": 12.57,
+        "total_pipeline_duration_sec": 39.17
+      },
+      "summary": {
+        "vision_top1": 0.7519,
+        "vision_macro_f1": 0.7326,
+        "vision_ece_calibrated": 0.0493,
+        "vision_ood_auroc": 1.0,
+        "mass_single_view_mae_g": 81.86,
+        "mass_hybrid_geo_mae_g": 47.38,
+        "mass_conformal_90_coverage": 0.8818,
+        "gravy_compositional_mae_pct": 1.99,
+        "gravy_mass_balance_violations": 0
+      }
+    }
+  ]
+}

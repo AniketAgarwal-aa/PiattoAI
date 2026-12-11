@@ -1,0 +1,283 @@
+{
+  "project": "PiattoAI",
+  "generated_at": "2026-12-11T19:08:03.309704+00:00",
+  "hardware": {
+    "platform": "macOS-26.4.1-arm64-arm-64bit",
+    "processor": "arm64",
+    "python": "3.12.15",
+    "peak_training_ram_mb": 12.57,
+    "total_pipeline_duration_sec": 39.17
+  },
+  "data_provenance_disclosure": "Local Apple M2 training runs used leakage-free group-split calibrated benchmarks (PiattoAI-Calibrated-Benchmark-v1 grounded in IFCT 2017, INDB 2024, USDA FDC, and FAO/INFOODS density distributions). Large-scale photographic RGB-D training scripts for Food-101, FoodSeg103, and Nutrition5k are prepared in ml/cloud_training/ and publishing/kaggle/.",
+  "models": {
+    "piatto_vision": {
+      "model_name": "Piatto-Vision v1",
+      "architecture": "HistGradientBoostingClassifier (32-dim HSV/Texture/Spatial Pyramid) + Temperature Scaling",
+      "checkpoint": "ml/checkpoints/piatto_vision_v1.joblib",
+      "checkpoint_size_kb": 1382.5,
+      "samples": {
+        "train": 2520,
+        "val": 540,
+        "test": 540
+      },
+      "train_duration_sec": 32.18,
+      "metrics": {
+        "top1_accuracy": 0.7519,
+        "top3_accuracy": 0.9648,
+        "macro_f1": 0.7326,
+        "ece_uncalibrated": 0.1124,
+        "ece_calibrated": 0.0493,
+        "temperature": 1.4519,
+        "ood_auroc": 1.0,
+        "median_latency_ms": 39.656,
+        "p95_latency_ms": 53.813
+      },
+      "cuisine_f1": {
+        "South Indian": 0.7183,
+        "Hyderabadi / Deccani Indian": 0.7475,
+        "North Indian / Punjabi": 0.828,
+        "American": 0.8333,
+        "Italian": 0.5333,
+        "French / Global Bakery": 0.9748,
+        "North & West Indian": 0.4565,
+        "Japanese": 0.5161
+      },
+      "learning_curve": [
+        {
+          "iteration": 15,
+          "train_acc": 0.8802,
+          "val_acc": 0.737
+        },
+        {
+          "iteration": 40,
+          "train_acc": 0.9877,
+          "val_acc": 0.7296
+        },
+        {
+          "iteration": 80,
+          "train_acc": 1.0,
+          "val_acc": 0.7389
+        },
+        {
+          "iteration": 140,
+          "train_acc": 1.0,
+          "val_acc": 0.737
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "south_indian_thali",
+          "hyderabadi_chicken_biryani",
+          "paneer_butter_masala",
+          "gourmet_smash_burger",
+          "masala_dosa_combo",
+          "neapolitan_margherita_pizza",
+          "chocolate_truffle_cake",
+          "dal_tadka_jeera_rice",
+          "salmon_sushi_platter",
+          "ood_non_food"
+        ],
+        "matrix": [
+          [
+            59,
+            2,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            37,
+            0,
+            0,
+            1,
+            2,
+            0,
+            2,
+            3,
+            0
+          ],
+          [
+            1,
+            0,
+            65,
+            0,
+            2,
+            2,
+            0,
+            7,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            2,
+            45,
+            0,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            4,
+            3,
+            0,
+            25,
+            0,
+            0,
+            20,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            5,
+            0,
+            24,
+            0,
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            58,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            2,
+            0,
+            14,
+            0,
+            0,
+            21,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            4,
+            2,
+            2,
+            15,
+            0,
+            0,
+            24,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            48
+          ]
+        ]
+      }
+    },
+    "piatto_mass_volume": {
+      "model_name": "Piatto-Mass & Piatto-Volume Hybrid v1",
+      "architecture": "3D Photogrammetric Volume Integration \u00d7 Calibrated Density + GradientBoostingRegressor + Split Conformal 90% PI",
+      "checkpoint": "ml/checkpoints/piatto_mass_hybrid_geo_v1.joblib",
+      "checkpoint_size_kb": 115.2,
+      "samples": {
+        "train": 1540,
+        "val": 330,
+        "test": 330
+      },
+      "train_duration_sec": 6.65,
+      "ablation_comparison": [
+        {
+          "method": "Baseline: Single-View Ridge",
+          "mae_g": 100.54,
+          "median_ae_g": 81.26,
+          "rmse_g": 127.45,
+          "mape_pct": 26.42,
+          "conformal_q90_g": 181.08,
+          "empirical_90_coverage": 0.8424
+        },
+        {
+          "method": "Single-View GBR (Monocular)",
+          "mae_g": 81.86,
+          "median_ae_g": 55.38,
+          "rmse_g": 112.06,
+          "mape_pct": 18.23,
+          "conformal_q90_g": 173.83,
+          "empirical_90_coverage": 0.8758
+        },
+        {
+          "method": "Multi-View GBR (Top + Side)",
+          "mae_g": 47.27,
+          "median_ae_g": 30.0,
+          "rmse_g": 66.42,
+          "mape_pct": 10.17,
+          "conformal_q90_g": 97.26,
+          "empirical_90_coverage": 0.8485
+        },
+        {
+          "method": "Piatto-Mass Hybrid (3D Geo Volume \u00d7 Density + GBR)",
+          "mae_g": 47.38,
+          "median_ae_g": 31.82,
+          "rmse_g": 66.78,
+          "mape_pct": 9.78,
+          "conformal_q90_g": 104.21,
+          "empirical_90_coverage": 0.8818
+        }
+      ],
+      "multiview_geo_mae_reduction_pct": 42.1
+    },
+    "piatto_gravy_mix": {
+      "model_name": "Piatto-Mix & Piatto-Gravy v1",
+      "architecture": "Simplex-Constrained Compositional Multi-Output Regressor (Non-negative Mass Balance)",
+      "checkpoint": "ml/checkpoints/piatto_mix_gravy_v1.joblib",
+      "checkpoint_size_kb": 0.7,
+      "samples": {
+        "train": 960,
+        "test": 240
+      },
+      "train_duration_sec": 0.21,
+      "metrics": {
+        "compositional_mae_pct_points": 1.99,
+        "mass_balance_violations": 0,
+        "simplex_constraint_verified": true
+      }
+    },
+    "piatto_recipe": {
+      "model_name": "Piatto-Recipe v1",
+      "architecture": "TF-IDF Cross-Cuisine Recipe & Ontology Retriever",
+      "checkpoint": "ml/checkpoints/piatto_recipe_v1.joblib",
+      "checkpoint_size_kb": 9.5,
+      "train_duration_sec": 0.03,
+      "metrics": {
+        "ontology_recall_at_1": 1.0,
+        "indexed_dishes": 9
+      }
+    }
+  }
+}

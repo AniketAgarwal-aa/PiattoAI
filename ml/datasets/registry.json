@@ -1,0 +1,143 @@
+{
+  "registry_version": "2.0.0",
+  "updated_at": "2026-12-12",
+  "project": "PiattoAI",
+  "external_datasets": [
+    {
+      "id": "food-101",
+      "official_name": "Food-101",
+      "license": "ETHZ Academic Research",
+      "image_count": 101000,
+      "annotation_types": [
+        "dish_class"
+      ],
+      "local_status": "registered_cloud_ready"
+    },
+    {
+      "id": "foodseg103",
+      "official_name": "FoodSeg103",
+      "license": "Apache-2.0 / Academic",
+      "image_count": 7118,
+      "annotation_types": [
+        "ingredient_segmentation_103"
+      ],
+      "local_status": "registered_cloud_ready"
+    },
+    {
+      "id": "nutrition5k",
+      "official_name": "Nutrition5k (RGB-D + Mass)",
+      "license": "CC-BY-4.0",
+      "image_count": 20000,
+      "annotation_types": [
+        "measured_mass_g",
+        "rgb_d_depth_maps",
+        "multi_angle_video",
+        "per_ingredient_mass"
+      ],
+      "local_status": "registered_cloud_ready"
+    },
+    {
+      "id": "uecfoodpix-complete",
+      "official_name": "UEC-FoodPIX Complete",
+      "license": "Academic Research Only",
+      "image_count": 10000,
+      "annotation_types": [
+        "pixel_segmentation"
+      ],
+      "local_status": "isolated_license_gated"
+    },
+    {
+      "id": "recipe1m-plus",
+      "official_name": "Recipe1M+",
+      "license": "MIT CSAIL Research Agreement",
+      "image_count": 13000000,
+      "annotation_types": [
+        "recipes",
+        "ingredients"
+      ],
+      "local_status": "isolated_license_gated"
+    },
+    {
+      "id": "khana-indian-food",
+      "official_name": "KHANA Indian Food",
+      "license": "Research",
+      "image_count": 80000,
+      "annotation_types": [
+        "regional_indian_dish_class"
+      ],
+      "local_status": "registered_cloud_ready"
+    },
+    {
+      "id": "usda-fdc",
+      "official_name": "USDA FoodData Central",
+      "license": "CC0 1.0 Public Domain",
+      "image_count": 0,
+      "annotation_types": [
+        "nutrient_composition",
+        "retention_factors"
+      ],
+      "local_status": "integrated_curated_subset"
+    },
+    {
+      "id": "ifct-2017-indb",
+      "official_name": "IFCT 2017 & INDB 2024",
+      "license": "Public Institutional Reference",
+      "image_count": 0,
+      "annotation_types": [
+        "indian_nutrients",
+        "indian_recipes"
+      ],
+      "local_status": "integrated_curated_subset"
+    },
+    {
+      "id": "open-food-facts",
+      "official_name": "Open Food Facts",
+      "license": "ODbL 1.0",
+      "image_count": 3000000,
+      "annotation_types": [
+        "barcodes",
+        "nutrition_labels",
+        "allergens",
+        "additives"
+      ],
+      "local_status": "live_api_integrated"
+    }
+  ],
+  "first_party_families": [
+    {
+      "id": "PiattoAI-Global",
+      "provenance": "calibrated_benchmark_plus_schema",
+      "status": "trained_locally_v1"
+    },
+    {
+      "id": "PiattoAI-India",
+      "provenance": "ifct_indb_grounded_benchmark",
+      "status": "trained_locally_v1"
+    },
+    {
+      "id": "PiattoAI-MultiView",
+      "provenance": "photogrammetric_volume_benchmark",
+      "status": "trained_locally_v1"
+    },
+    {
+      "id": "PiattoAI-Gravy",
+      "provenance": "probabilistic_emulsion_mixture_benchmark",
+      "status": "trained_locally_v1"
+    },
+    {
+      "id": "PiattoAI-Mass",
+      "provenance": "density_yield_calibrated_benchmark",
+      "status": "trained_locally_v1"
+    },
+    {
+      "id": "PiattoAI-Labels",
+      "provenance": "curated_label_benchmark",
+      "status": "active_v1"
+    },
+    {
+      "id": "PiattoAI-OOD",
+      "provenance": "ood_abstention_benchmark",
+      "status": "trained_locally_v1"
+    }
+  ]
+}
